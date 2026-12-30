@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "create_mineshaft:block/electrified_mine" },
+    "facing=east": { "model": "create_mineshaft:block/electrified_mine", "y": 90 },
+    "facing=south": { "model": "create_mineshaft:block/electrified_mine", "y": 180 },
+    "facing=west": { "model": "create_mineshaft:block/electrified_mine", "y": 270 }
+  }
+}

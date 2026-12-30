@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "create_mineshaft:block/mechanical_mine_top",
+    "front": "create_mineshaft:block/mechanical_mine_front",
+    "side": "create_mineshaft:block/mechanical_mine_side"
+  }
+}

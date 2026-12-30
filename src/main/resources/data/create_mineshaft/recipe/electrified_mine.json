@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": { "tag": "c:ingots/copper" },
+    "B": { "tag": "electroenergetics:electric_motors" },
+    "C": { "item": "create:brass_casing" },
+    "D": { "item": "create:precision_mechanism" },
+    "E": { "item": "electroenergetics:copper_wire_spool" }
+  },
+  "result": {
+    "id": "create_mineshaft:electrified_mine",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "electroenergetics"
+    }
+  ]
+}

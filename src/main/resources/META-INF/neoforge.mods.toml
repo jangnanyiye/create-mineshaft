@@ -1,0 +1,54 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/jangnanyiye/create-mineshaft/issues"
+
+[[mods]]
+modId = "create_mineshaft"
+version = "${version}"
+displayName = "机械动力：矿井"
+authors = "江南一叶 (jangnanyiye)"
+description = '''
+Create: Mineshaft adds automated shaft mines driven by Create's kinetic network.
+The Mechanical Mine only needs Create. FT's Geology is optional: when present, the mine uses its
+ore classification and large-outcrop region discovery; otherwise it uses the common c:ores tag
+and a 9x9 chunk region. Create: Electro Energetics is optional too: when present, the
+Electrified Mine is added as an AC-powered alternative. Each mine visits ore in a fixed chunk,
+height and column order, loads chunks lazily, backfills what it removes, stores ore in 64-bit
+pages grouped by mineral tag, and exposes standard item-handler capabilities.
+'''
+
+[[dependencies.create_mineshaft]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[21.1.219,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.create_mineshaft]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[1.21.1]"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.create_mineshaft]]
+    modId = "create"
+    type = "required"
+    versionRange = "[6.0.7,6.1.0)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.create_mineshaft]]
+    modId = "fts_geology"
+    type = "optional"
+    versionRange = "[0.12.0-beta.2,0.13.0)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.create_mineshaft]]
+    modId = "electroenergetics"
+    type = "optional"
+    versionRange = "[1.21.1-1.1.4,1.21.1-1.2.0)"
+    ordering = "AFTER"
+    side = "BOTH"

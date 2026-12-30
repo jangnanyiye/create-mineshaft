@@ -1,0 +1,37 @@
+{
+  "itemGroup.create_mineshaft": "机械动力：矿井",
+  "block.create_mineshaft.mechanical_mine": "机械矿井",
+  "block.create_mineshaft.electrified_mine": "电气化矿井",
+
+  "gui.create_mineshaft.filler": "填充方块",
+  "gui.create_mineshaft.power.mechanical": "%s RPM · %s%%",
+  "gui.create_mineshaft.power.electric": "%s W · %s V",
+  "gui.create_mineshaft.detail.target": "区块 %s/%s · %s",
+  "gui.create_mineshaft.detail.idle": "待机 · %s",
+
+  "gui.create_mineshaft.tooltip.count": "存量：%s",
+  "gui.create_mineshaft.tooltip.filler": "填充槽：可放入或取出，单次最多一组（64 个）。",
+  "gui.create_mineshaft.tooltip.take": "矿物槽：单次最多取出一组（64 个）。",
+
+  "gui.create_mineshaft.status.no_power": "无动力",
+  "gui.create_mineshaft.status.overstressed": "应力过载",
+  "gui.create_mineshaft.status.searching": "搜索矿区",
+  "gui.create_mineshaft.status.loading": "加载区块",
+  "gui.create_mineshaft.status.no_vein": "附近无矿脉",
+  "gui.create_mineshaft.status.no_filler": "缺少填充方块",
+  "gui.create_mineshaft.status.buffer_full": "矿槽已满",
+  "gui.create_mineshaft.status.mining": "采矿中",
+  "gui.create_mineshaft.status.region_done": "矿区已采完",
+
+  "config.create_mineshaft.veinSearch": "矿石搜索",
+  "config.create_mineshaft.outputOreBlocks": "产出矿石方块（精准采集）",
+  "config.create_mineshaft.prefetchChunks": "预取区块数",
+  "config.create_mineshaft.mechanicalMine": "机械矿井",
+  "config.create_mineshaft.stressImpact": "应力影响（SU/RPM）",
+  "config.create_mineshaft.ticksPerBlockAt32Rpm": "32 RPM 下每块矿石所需刻数",
+  "config.create_mineshaft.electrifiedMine": "电气化矿井",
+  "config.create_mineshaft.minimumVoltage": "最低工作电压（V）",
+  "config.create_mineshaft.resistanceOhms": "内阻（Ω）",
+  "config.create_mineshaft.energyPerBlock": "每块矿石耗能（J）",
+  "config.create_mineshaft.energyBufferMultiplier": "内部能量缓冲倍数"
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "create_mineshaft:mechanical_mine",
+    { "id": "create_mineshaft:electrified_mine", "required": false }
+  ]
+}

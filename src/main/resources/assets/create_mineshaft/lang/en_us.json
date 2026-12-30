@@ -1,0 +1,37 @@
+{
+  "itemGroup.create_mineshaft": "Create: Mineshaft",
+  "block.create_mineshaft.mechanical_mine": "Mechanical Mine",
+  "block.create_mineshaft.electrified_mine": "Electrified Mine",
+
+  "gui.create_mineshaft.filler": "Filler",
+  "gui.create_mineshaft.power.mechanical": "%s RPM · %s%%",
+  "gui.create_mineshaft.power.electric": "%s W · %s V",
+  "gui.create_mineshaft.detail.target": "Chunks %s/%s · %s",
+  "gui.create_mineshaft.detail.idle": "Idle · %s",
+
+  "gui.create_mineshaft.tooltip.count": "Stored: %s",
+  "gui.create_mineshaft.tooltip.filler": "Filler slot: put in or take out up to one stack (64) at a time.",
+  "gui.create_mineshaft.tooltip.take": "Ore slot: take up to one stack (64) at a time.",
+
+  "gui.create_mineshaft.status.no_power": "No power",
+  "gui.create_mineshaft.status.overstressed": "Overstressed",
+  "gui.create_mineshaft.status.searching": "Searching",
+  "gui.create_mineshaft.status.loading": "Loading chunk",
+  "gui.create_mineshaft.status.no_vein": "No vein",
+  "gui.create_mineshaft.status.no_filler": "No filler",
+  "gui.create_mineshaft.status.buffer_full": "Full",
+  "gui.create_mineshaft.status.mining": "Mining",
+  "gui.create_mineshaft.status.region_done": "Region cleared",
+
+  "config.create_mineshaft.veinSearch": "Ore search",
+  "config.create_mineshaft.outputOreBlocks": "Output ore blocks (Silk Touch)",
+  "config.create_mineshaft.prefetchChunks": "Prefetched chunks",
+  "config.create_mineshaft.mechanicalMine": "Mechanical mine",
+  "config.create_mineshaft.stressImpact": "Stress impact (SU/RPM)",
+  "config.create_mineshaft.ticksPerBlockAt32Rpm": "Ticks per ore at 32 RPM",
+  "config.create_mineshaft.electrifiedMine": "Electrified mine",
+  "config.create_mineshaft.minimumVoltage": "Minimum voltage (V)",
+  "config.create_mineshaft.resistanceOhms": "Resistance (Ω)",
+  "config.create_mineshaft.energyPerBlock": "Energy per ore (J)",
+  "config.create_mineshaft.energyBufferMultiplier": "Energy buffer multiplier"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "key": {
+    "A": { "item": "create:iron_sheet" },
+    "B": { "item": "create:mechanical_drill" },
+    "C": { "item": "create:brass_casing" },
+    "D": { "item": "create:shaft" }
+  },
+  "result": {
+    "id": "create_mineshaft:mechanical_mine",
+    "count": 1
+  }
+}

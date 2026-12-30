@@ -1,0 +1,105 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '2.0.0'
+group = 'com.jangnanyiye.createmineshaft'
+
+base {
+    archivesName = 'create-mineshaft-1.21.1-neoforge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.251'
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        create_mineshaft {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Dev server optional-mod switches: all (default), none, fts, ee.
+// The built jar never embeds any of these mods; compileOnly APIs stay available for all builds.
+def optionalRuntime = (findProperty('optionalRuntime') ?: 'all').toString()
+
+dependencies {
+    // Build-time APIs only. None of these jars are embedded in the resulting addon.
+    compileOnly files(
+            'libs/fts-geology-1.21.1-neoforge-0.12.0-beta.2.jar',
+            'libs/create-1.21.1-6.0.10.jar',
+            'libs/electroenergetics-1.21.1-1.1.4.jar',
+            'libs/flywheel-neoforge-1.21.1-1.0.6.jar',
+            'libs/ponder-neoforge-1.0.82+mc1.21.1.jar',
+            'libs/Registrate-MC1.21-1.3.0+67.jar'
+    )
+
+    // Only used by the local `runClient` / `runServer` development runs, never by the addon jar.
+    runtimeOnly files('libs/create-1.21.1-6.0.10.jar')
+    if (optionalRuntime == 'all' || optionalRuntime == 'fts') {
+        runtimeOnly files('libs/fts-geology-1.21.1-neoforge-0.12.0-beta.2.jar')
+    }
+    if (optionalRuntime == 'all' || optionalRuntime == 'ee') {
+        runtimeOnly files('libs/electroenergetics-1.21.1-1.1.4.jar')
+    }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Unit tests exercise the long-count storage against real ItemStack/Item objects. ModDevGradle
+// places the named Minecraft/NeoForge artifacts on the main compile classpath; reuse that full
+// classpath for test compilation and execution.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.named('processResources') {
+    // Version changes must invalidate the processed mod metadata, even when no template changes.
+    inputs.property('modVersion', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE')
+    manifest {
+        attributes([
+                'Specification-Title'     : 'create_mineshaft',
+                'Specification-Vendor'    : 'Jiangnan Yiye (jangnanyiye)',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'Jiangnan Yiye (jangnanyiye)',
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
